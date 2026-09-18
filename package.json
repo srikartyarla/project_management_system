@@ -1,0 +1,22 @@
+{
+  "name": "project_management_system",
+  "version": "1.0.0",
+  "description": "A project management System ",
+  "keywords": [
+    "Udemy",
+    "course",
+    "Backend",
+    "API",
+    "creation"
+  ],
+  "license": "ISC",
+  "author": "Srikartyarla",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+  "dev": "node index.js"
+  },
+  "devDependencies": {
+    "prettier": "3.9.7"
+  }
+}

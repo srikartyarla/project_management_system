@@ -2,6 +2,7 @@ import { asynchandler } from "../utils/AsynHandler.js";
 import { Apierror } from "../utils/API-ERROR.js";
 import { User } from "../models/User.model.js";
 import jwt from "jsonwebtoken";
+
 export const jwtTokenVerfier = asynchandler(async (req, res, next) => {
   const authHeader = req.header("Authorization");
   const token =
@@ -24,3 +25,4 @@ export const jwtTokenVerfier = asynchandler(async (req, res, next) => {
     throw new Apierror(402, "", [], "Invalid AccessToken");
   }
 });
+

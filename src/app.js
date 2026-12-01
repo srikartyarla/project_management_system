@@ -29,13 +29,13 @@ app.use(
 );
 // import healthcheck from "./controllers/healthchecker.controller.js";
 import healthcheckrouter from "./routes/healthchecker_route.router.js";
-
-
 //app.use() is for mounting middleware or a Router
 
 // app.get("/api/v1/healthcheck/", healthcheck);
 // app.get() is for handling a GET request,So the second argument should be a route handler function like below
 app.use("/api/v1/healthcheck", healthcheckrouter);
+
+
 import authrouter from "./routes/authroute.js";
 app.use("/api/v1/auth", authrouter);
 app.get('/', (req, res) =>
@@ -46,16 +46,23 @@ app.get('/success', (req, res) => {
     res.send("Living life with 987654321 things")
 })
 
+import projectrouter from "./routes/projectroute.js";
+app.use("/api/v1/projects/", projectrouter);
+export default app;
+
 app.use((err, req, res, next) => {
-  console.error("ERROR DETAILS:", err);
+  // console.error("ERROR DETAILS:", err);
+  //   console.log("ERROR STATUS:", err.statuscode);
+  //   console.log("ERROR MESSAGE:", err.message);
+  //   console.log("ERROR OBJECT:", err);
 
-  const statusCode = err.statuscode || 500;
+  const statuscode = err.statuscode || 500;
 
-  res.status(statusCode).json({
+  res.status(statuscode).json({
     success: false,
     message: err.message || "Internal Server Error",
     errors: err.errors || [],
   });
 });
 
-export default app;
+

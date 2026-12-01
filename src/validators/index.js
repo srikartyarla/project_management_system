@@ -1,4 +1,7 @@
 import { body } from "express-validator";
+import { AvailableUserRole } from "../utils/constants.js";
+
+// A validator checks whether the incoming request data satisfies the expected rules before the controller processes it.
 const registervalidator = () => {
   return [
     body("email")
@@ -63,7 +66,6 @@ const userForgotPasswordValidator = () => {
       .withMessage("Email is invalid")
   ]
 }
-
 const userResetForgotPasswordValidator = () => {
   return [
     body("newPassword")
@@ -71,7 +73,35 @@ const userResetForgotPasswordValidator = () => {
     .withMessage("Password is Required")
   ]
 }
+const createProjectValidator = () => { 
+  return [
+    body("name")
+      .notEmpty()
+      .withMessage("Project Name is required"),
+    body("description")
+    .optional()
+  ]
+}
+const addMembertoProjectValidator = () => {
+  return [
+    body("email")
+      .trim()
+      .notEmpty()
+      .withMessage("Email is required")
+      .isEmail()
+      .withMessage("Email is invalid")
+    ,
+    body("role")
+      .trim()
+      .notEmpty()
+      .withMessage("Role is requrired")
+      .isIn(AvailableUserRole)
+      .withMessage("Role is Invalid") 
+  ]
+}
 export {
   registervalidator, loginvalidator, userChangeCurrentPasswordValidator, userForgotPasswordValidator,
-  userResetForgotPasswordValidator
+  userResetForgotPasswordValidator,
+  createProjectValidator,
+  addMembertoProjectValidator
  };
